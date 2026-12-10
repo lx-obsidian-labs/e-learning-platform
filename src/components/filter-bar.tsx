@@ -64,6 +64,7 @@ export function FilterBar({ categories, current }: Props) {
             name="q"
             defaultValue={current.q ?? ""}
             placeholder="Search courses..."
+            aria-label="Search courses"
             className="pl-9"
           />
         </form>
@@ -73,6 +74,7 @@ export function FilterBar({ categories, current }: Props) {
         <div className="flex flex-wrap gap-2">
           <Link
             href={`/courses?${(() => { const p = new URLSearchParams(sp); p.delete("category"); return p.toString() })() || ""}`}
+            aria-current={!current.category ? "page" : undefined}
             className={`inline-flex items-center rounded-full border px-4 py-1.5 text-sm transition-colors hover:bg-secondary ${!current.category ? "bg-primary text-primary-foreground border-primary" : ""}`}
           >
             All
@@ -81,6 +83,7 @@ export function FilterBar({ categories, current }: Props) {
             <Link
               key={cat.id}
               href={`/courses?${new URLSearchParams({ ...sp, category: cat.slug }).toString()}`}
+              aria-current={current.category === cat.slug ? "page" : undefined}
               className={`inline-flex items-center rounded-full border px-4 py-1.5 text-sm transition-colors hover:bg-secondary ${current.category === cat.slug ? "bg-primary text-primary-foreground border-primary" : ""}`}
             >
               {cat.name}
@@ -93,7 +96,7 @@ export function FilterBar({ categories, current }: Props) {
             defaultValue={current.price || "all"}
             onValueChange={(v) => navigate({ price: v === "all" ? undefined : v })}
           >
-            <SelectTrigger className="w-28 h-9 text-xs">
+            <SelectTrigger aria-label="Filter by price" className="w-28 h-9 text-xs">
               <SelectValue placeholder="Price" />
             </SelectTrigger>
             <SelectContent>
@@ -107,7 +110,7 @@ export function FilterBar({ categories, current }: Props) {
             defaultValue={current.rating || "0"}
             onValueChange={(v) => navigate({ rating: v === "0" ? undefined : v })}
           >
-            <SelectTrigger className="w-32 h-9 text-xs">
+            <SelectTrigger aria-label="Filter by minimum rating" className="w-32 h-9 text-xs">
               <SelectValue placeholder="Rating" />
             </SelectTrigger>
             <SelectContent>
@@ -121,7 +124,7 @@ export function FilterBar({ categories, current }: Props) {
             defaultValue={current.sort || "newest"}
             onValueChange={(v) => navigate({ sort: v })}
           >
-            <SelectTrigger className="w-32 h-9 text-xs">
+            <SelectTrigger aria-label="Sort courses" className="w-32 h-9 text-xs">
               <SelectValue placeholder="Sort" />
             </SelectTrigger>
             <SelectContent>
