@@ -303,7 +303,8 @@ Installation
   git clone https://github.com/lx-obsidian-labs/e-learning-platform.git
   cd e-learning-platform
   npm install
-  cp .env.example .env.local   # or set vars in your environment
+  # Create .env.local in the repository root, or set these vars in your environment.
+  # The repository does not currently include an .env.example file.
 
   # Fill in your .env.local:
   #   NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
