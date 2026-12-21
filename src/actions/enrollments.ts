@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin"
 import { getCurrentUserWithRole } from "@/actions/auth"
 import { revalidatePath } from "next/cache"
 import { randomUUID } from "crypto"
+import { orderGrantsCourseAccess } from "@/lib/course-entitlement"
 
 export async function enrollInCourse(courseId: string) {
   const user = await getCurrentUserWithRole()
@@ -30,15 +31,22 @@ export async function enrollInCourse(courseId: string) {
   if (existing) return { error: "Already enrolled" }
 
   if (!course.isFree && Number(course.price) > 0) {
-    const { data: paidOrder } = await supabase
+    const { data: completedOrders, error: ordersError } = await supabase
       .from("orders")
-      .select('"id"')
+      .select('"courseId","planId","status"')
       .eq('"userId"', user.id)
       .eq('"status"', "COMPLETED")
-      .maybeSingle()
 
-    if (!paidOrder) {
-      return { error: "This course requires a paid plan. Please visit the pricing page to purchase access." }
+    if (ordersError) {
+      return { error: "Unable to verify course access. Please try again." }
+    }
+
+    const hasCourseAccess = (completedOrders || []).some((order) =>
+      orderGrantsCourseAccess(order, courseId)
+    )
+
+    if (!hasCourseAccess) {
+      return { error: "This course requires a matching completed course purchase or an eligible completed plan. Please visit the pricing page to purchase access." }
     }
   }
 
