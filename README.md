@@ -1,5 +1,7 @@
 # Edu Learn — Engineering Documentation
 
+**Documentation:** [Documentation index](docs/DOCS_INDEX.md)
+
 **LX Obsidian Labs | Next.js education platform**
 
 **CI blocker (2026-11-07):** [Test learning platform run 42396935182](https://github.com/lx-obsidian-labs/e-learning-platform/actions/runs/42396935182) failed at **Install locked dependencies** on commit `467720ab2386a2a0feffb00ed32bcb9deebcbe6f`. This must be fixed before describing CI as passing.
