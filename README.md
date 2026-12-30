@@ -777,3 +777,7 @@ SOFTWARE.
 
 © 2025-2026 LX Obsidian Labs. Built by Siphesihle Nathan Vilane. All rights
 reserved under the MIT License.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
